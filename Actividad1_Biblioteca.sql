@@ -73,7 +73,34 @@ INSERT INTO Prestamos VALUES
 GO
 
 
--- CONSULTAS SOLICITADAS --
+-- CONSULTAS --
+
+-- Cantidad de libros por autor
+SELECT Autores.Nombre, Autores.Apellido, COUNT(Libros.ID_Libro) AS Cantidad_Libros
+FROM Autores
+LEFT JOIN Libros ON Autores.ID_Autor = Libros.ID_Autor
+GROUP BY Autores.Nombre, Autores.Apellido;
+
+-- Libros que nunca fueron prestados
+SELECT Libros.Titulo
+FROM Libros
+LEFT JOIN Prestamos ON Libros.ID_Libro = Prestamos.ID_Libro
+WHERE Prestamos.ID_Prestamo IS NULL;
+
+-- Préstamos activos con título del libro y autor
+SELECT Libros.Titulo, Autores.Nombre, Autores.Apellido, Prestamos.Fecha_Prestamo
+FROM Prestamos
+INNER JOIN Libros ON Prestamos.ID_Libro = Libros.ID_Libro
+INNER JOIN Autores ON Libros.ID_Autor = Autores.ID_Autor
+WHERE Prestamos.Fecha_Devolucion IS NULL;
+
+-- Días que lleva prestado cada libro sin devolver
+SELECT Libros.Titulo, 
+       Prestamos.Fecha_Prestamo,
+       DATEDIFF(DAY, Prestamos.Fecha_Prestamo, GETDATE()) AS Dias_Prestado
+FROM Prestamos
+INNER JOIN Libros ON Prestamos.ID_Libro = Libros.ID_Libro
+WHERE Prestamos.Fecha_Devolucion IS NULL;
 
 -- Filtrar los libros segun solicitan --
 SELECT *
