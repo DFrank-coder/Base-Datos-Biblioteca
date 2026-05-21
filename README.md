@@ -4,21 +4,29 @@ Base de datos relacional para gestión de biblioteca desarrollada en SQL Server.
 
 ## Descripción
 
-Modelo relacional con 3 tablas normalizadas que permite gestionar autores, 
-libros y préstamos de una biblioteca.
+Modelo relacional con 3 tablas normalizadas que permite registrar autores, libros y préstamos. Incluye inserción de datos de ejemplo, consultas con JOIN, actualización y eliminación de registros.
 
-## Estructura
+## Estructura de tablas
 
-- **Autores** — información de los autores
-- **Libros** — catálogo de libros con relación a su autor
-- **Préstamos** — registro de préstamos con fechas de entrega y devolución
+- **Autores** — ID, nombre y apellido de cada autor
+- **Libros** — título, año de publicación y relación con su autor
+- **Préstamos** — fecha de préstamo y devolución de cada libro
 
-## Contenido del script
+## Consultas incluidas
 
-- Creación de la base de datos y tablas
-- Inserción de datos de ejemplo
-- Consultas: filtros, JOIN entre tablas, préstamos pendientes
-- UPDATE y DELETE con casos prácticos
+- Libros publicados después del año 2000
+- Préstamos sin devolver
+- Libros con sus autores usando INNER JOIN
+- Cantidad de libros por autor con GROUP BY
+- Libros que nunca fueron prestados con LEFT JOIN
+- Préstamos activos con título, autor y fecha
+- Días que lleva prestado cada libro usando DATEDIFF
+
+## Operaciones
+
+- INSERT de autores, libros y préstamos
+- UPDATE para registrar devolución de un libro
+- DELETE para eliminar autores sin libros asociados usando subconsulta
 
 ## Tecnologías
 
